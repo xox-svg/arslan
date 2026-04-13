@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AUTOBOT STUDY COMMANDER</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07090f;--bg2:#0d1120;--bg3:#121826;--panel:#162030;--panel2:#1c2840;--border:#253352;--border2:#3a5080;--yellow:#f5c518;--yellow2:#ffd740;--red:#d63020;--red2:#ff4433;--blue:#1a72c8;--blue2:#3d9eff;--green:#2aab5e;--orange:#e87c2a;--text:#d8e4f0;--text2:#7a8fae;--text3:#435570;--head:'Orbitron',sans-serif;--body:'Rajdhani',sans-serif;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:var(--body);min-height:100vh;background-image:repeating-linear-gradient(0deg,transparent,transparent 50px,rgba(37,51,82,.08) 50px,rgba(37,51,82,.08) 51px),repeating-linear-gradient(90deg,transparent,transparent 50px,rgba(37,51,82,.08) 50px,rgba(37,51,82,.08) 51px);}
+::-webkit-scrollbar{width:5px;height:5px;}::-webkit-scrollbar-track{background:var(--bg);}::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
+/* HEADER */
+.header{background:linear-gradient(135deg,#050810 0%,#0d1525 60%,#07100e 100%);border-bottom:2px solid var(--yellow);padding:0 1.5rem;position:sticky;top:0;z-index:200;box-shadow:0 2px 30px rgba(245,197,24,.25);}
+.hinner{max-width:1400px;margin:0 auto;display:flex;align-items:center;height:62px;gap:1.5rem;}
+.logo{display:flex;align-items:center;gap:12px;flex-shrink:0;}
+.logo-text{font-family:var(--head);font-size:15px;font-weight:900;color:var(--yellow);letter-spacing:2px;text-shadow:0 0 12px rgba(245,197,24,.5);}
+.logo-sub{font-size:10px;color:var(--text3);letter-spacing:3px;text-transform:uppercase;margin-top:2px;}
+.nav{display:flex;gap:0;margin-left:auto;}
+.ntab{padding:8px 22px;font-family:var(--head);font-size:11px;font-weight:700;letter-spacing:1px;color:var(--text2);background:transparent;border:none;border-bottom:3px solid transparent;cursor:pointer;transition:all .2s;text-transform:uppercase;}
+.ntab:hover{color:var(--yellow);}
+.ntab.active{color:var(--yellow);border-bottom-color:var(--yellow);background:rgba(245,197,24,.04);}
+/* MAIN */
+.main{max-width:1400px;margin:0 auto;padding:1.5rem;}
+.stripe{height:3px;background:repeating-linear-gradient(90deg,var(--yellow) 0,var(--yellow) 18px,#000 18px,#000 26px);margin-bottom:1.5rem;border-radius:2px;}
+/* SUMMARY */
+.sumbar{background:var(--panel);border:1px solid var(--border);border-left:3px solid var(--yellow);border-radius:6px;padding:14px 20px;display:flex;gap:2rem;flex-wrap:wrap;margin-bottom:1.5rem;}
+.sitem{display:flex;flex-direction:column;gap:2px;}
+.slabel{font-family:var(--head);font-size:9px;color:var(--text3);letter-spacing:1.5px;text-transform:uppercase;}
+.sval{font-family:var(--head);font-size:20px;font-weight:700;color:var(--yellow);}
+/* DAY NAV */
+.daynav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.2rem;}
+.daybtn{padding:7px 18px;font-family:var(--head);font-size:10px;font-weight:700;letter-spacing:1px;background:var(--panel);border:1px solid var(--border);color:var(--text2);cursor:pointer;border-radius:4px;transition:all .2s;text-transform:uppercase;}
+.daybtn:hover{border-color:var(--yellow);color:var(--yellow);}
+.daybtn.active{background:rgba(245,197,24,.1);border-color:var(--yellow);color:var(--yellow);box-shadow:0 0 8px rgba(245,197,24,.2);}
+/* DAY PANEL */
+.daypanel{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:1.5rem;}
+.dayhead{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:1.2rem;padding-bottom:1rem;border-bottom:1px solid var(--border);}
+.daytitle{font-family:var(--head);font-size:17px;font-weight:700;color:var(--yellow);text-shadow:0 0 10px rgba(245,197,24,.3);}
+.daystats{display:flex;gap:10px;flex-wrap:wrap;}
+.schip{background:var(--panel);border:1px solid var(--border);border-radius:4px;padding:4px 12px;font-family:var(--head);font-size:10px;color:var(--text2);}
+.schip span{font-weight:700;}
+/* ADD FORM */
+.addbtn{display:flex;align-items:center;gap:8px;font-family:var(--head);font-size:11px;letter-spacing:1px;color:var(--blue2);background:transparent;border:1px solid rgba(61,158,255,.3);border-radius:4px;padding:7px 16px;cursor:pointer;transition:all .2s;text-transform:uppercase;margin-bottom:1rem;}
+.addbtn:hover{background:rgba(61,158,255,.08);border-color:var(--blue2);}
+.addform{background:var(--panel);border:1px solid var(--border);border-left:3px solid var(--blue);border-radius:6px;padding:1rem;margin-bottom:1.2rem;}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;}
+.frow3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:10px;}
+.fg label{display:block;font-size:10px;font-family:var(--head);color:var(--text3);margin-bottom:5px;letter-spacing:1px;text-transform:uppercase;}
+.fg select,.fg input{width:100%;background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:8px 10px;border-radius:4px;font-family:var(--body);font-size:14px;outline:none;transition:border-color .2s;}
+.fg select:focus,.fg input:focus{border-color:var(--yellow);}
+.fg select option{background:var(--bg3);}
+/* BUTTONS */
+.btn{padding:9px 18px;font-family:var(--head);font-size:11px;font-weight:700;letter-spacing:1px;border:none;border-radius:4px;cursor:pointer;transition:all .2s;text-transform:uppercase;}
+.byellow{background:var(--yellow);color:#000;}
+.byellow:hover{background:var(--yellow2);box-shadow:0 0 12px rgba(245,197,24,.4);}
+.bred{background:transparent;border:1px solid var(--red);color:var(--red);}
+.bred:hover{background:rgba(214,48,32,.1);}
+.bblue{background:var(--blue);color:#fff;}
+.bblue:hover{background:var(--blue2);}
+.bsm{padding:5px 11px;font-size:10px;}
+.bicon{width:30px;height:30px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:4px;background:transparent;border:1px solid var(--border);color:var(--text3);cursor:pointer;transition:all .2s;font-size:13px;}
+.bicon:hover{border-color:var(--red2);color:var(--red2);}
+/* TASK */
+.tasklist{display:flex;flex-direction:column;gap:9px;}
+.tcard{background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:11px 14px;transition:border-color .2s;}
+.tcard.done{opacity:.55;border-color:var(--green);}
+.tcard:hover{border-color:var(--border2);}
+.ttop{display:flex;align-items:center;gap:10px;margin-bottom:9px;}
+.tcheck{width:20px;height:20px;border:2px solid var(--border2);border-radius:3px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s;font-size:12px;color:#fff;font-weight:700;}
+.tcheck.on{background:var(--green);border-color:var(--green);}
+.tsub{font-family:var(--head);font-size:10px;font-weight:700;padding:3px 9px;border-radius:3px;text-transform:uppercase;letter-spacing:1px;white-space:nowrap;}
+.ttopic{font-size:15px;font-weight:600;flex:1;color:var(--text);}
+.tbot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+/* DY */
+.dysec{display:flex;align-items:center;gap:7px;}
+.dylbl{font-family:var(--head);font-size:9px;color:var(--text3);letter-spacing:1px;}
+.dyinp{display:flex;align-items:center;gap:4px;}
+.dyinp span{font-size:12px;font-weight:700;}
+.dyd{color:var(--green);}.dyy{color:var(--red);}
+.dynum{width:46px;background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:4px 6px;border-radius:3px;font-family:var(--head);font-size:12px;text-align:center;outline:none;}
+.dynum:focus{border-color:var(--yellow);}
+.dypct{font-family:var(--head);font-size:11px;background:var(--bg3);padding:4px 8px;border-radius:3px;border:1px solid var(--border);}
+/* TIMER */
+.timersec{display:flex;align-items:center;gap:7px;margin-left:auto;}
+.timdisp{font-family:var(--head);font-size:13px;font-weight:700;color:var(--yellow);background:var(--bg3);padding:5px 11px;border-radius:4px;border:1px solid var(--border);min-width:78px;text-align:center;letter-spacing:1px;}
+.timdisp.run{border-color:var(--yellow);animation:glow 1.2s infinite;}
+@keyframes glow{0%,100%{box-shadow:0 0 4px rgba(245,197,24,.3);}50%{box-shadow:0 0 14px rgba(245,197,24,.7);}}
+.tbtn{width:30px;height:30px;border-radius:50%;border:1px solid var(--border);background:var(--bg3);color:var(--text2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:12px;transition:all .2s;}
+.tbtn.play{border-color:var(--green);color:var(--green);}
+.tbtn.pause{border-color:var(--yellow);color:var(--yellow);}
+.tbtn.rst{border-color:var(--text3);color:var(--text3);}
+.tbtn.rst:hover{border-color:var(--red);color:var(--red);}
+.tprog{margin-top:7px;height:3px;background:var(--bg3);border-radius:2px;overflow:hidden;}
+.tpfill{height:100%;border-radius:2px;transition:width .3s;}
+/* SUBJECT COLORS */
+.smat{background:rgba(26,114,200,.2);color:#5cb8ff;border:1px solid rgba(26,114,200,.3);}
+.sfen{background:rgba(42,171,94,.2);color:#4de89a;border:1px solid rgba(42,171,94,.3);}
+.stur{background:rgba(214,48,32,.2);color:#ff7766;border:1px solid rgba(214,48,32,.3);}
+.ssos{background:rgba(232,124,42,.2);color:#ffaa55;border:1px solid rgba(232,124,42,.3);}
+.sing{background:rgba(140,80,200,.2);color:#cc99ff;border:1px solid rgba(140,80,200,.3);}
+.sdin{background:rgba(245,197,24,.15);color:var(--yellow);border:1px solid rgba(245,197,24,.3);}
+/* EMPTY */
+.empty{text-align:center;padding:2.5rem;color:var(--text3);}
+.empty .eicon{font-size:44px;margin-bottom:10px;opacity:.25;}
+.empty p{font-size:12px;font-family:var(--head);letter-spacing:1px;text-transform:uppercase;}
+/* WQ LAYOUT */
+.wqlayout{display:grid;grid-template-columns:280px 1fr;gap:1.5rem;align-items:start;}
+.wqsbar{background:var(--bg2);border:1px solid var(--border);border-radius:8px;overflow:hidden;position:sticky;top:76px;}
+.sbhead{background:var(--panel);padding:11px 15px;font-family:var(--head);font-size:11px;color:var(--yellow);letter-spacing:1px;border-bottom:1px solid var(--border);text-transform:uppercase;}
+.fgrp{padding:10px 14px;border-bottom:1px solid var(--border);}
+.fgtitle{font-size:9px;font-family:var(--head);color:var(--text3);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:7px;}
+.fitem{padding:6px 10px;border-radius:4px;font-size:13px;cursor:pointer;color:var(--text2);transition:all .15s;display:flex;align-items:center;justify-content:space-between;user-select:none;}
+.fitem:hover{background:var(--panel);color:var(--text);}
+.fitem.active{background:rgba(245,197,24,.08);color:var(--yellow);}
+.fbadge{background:var(--panel2);color:var(--text3);font-size:9px;font-family:var(--head);padding:2px 7px;border-radius:10px;}
+/* WQ MAIN */
+.wqmain{display:flex;flex-direction:column;gap:1.5rem;}
+.wqadd{background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--red);border-radius:6px;padding:1.5rem;}
+.sectitle{font-family:var(--head);font-size:12px;color:var(--yellow);letter-spacing:2px;text-transform:uppercase;margin-bottom:1rem;display:flex;align-items:center;gap:8px;}
+.sectitle::before{content:'';display:inline-block;width:4px;height:14px;background:var(--yellow);border-radius:2px;}
+.uploadarea{border:2px dashed var(--border);border-radius:6px;padding:20px;text-align:center;cursor:pointer;transition:all .2s;color:var(--text2);}
+.uploadarea:hover{border-color:var(--yellow);color:var(--yellow);background:rgba(245,197,24,.02);}
+.uploadarea .uicon{font-size:28px;margin-bottom:7px;}
+.uploadarea p{font-size:13px;}
+/* WQ CARDS */
+.wqgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1rem;}
+.wqcard{background:var(--bg2);border:1px solid var(--border);border-radius:8px;overflow:hidden;transition:all .2s;}
+.wqcard:hover{border-color:var(--border2);transform:translateY(-2px);}
+.wqimg{width:100%;height:155px;background:var(--panel);display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;}
+.wqimg img{width:100%;height:100%;object-fit:cover;}
+.wqbody{padding:12px;}
+.wqmeta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;}
+.mchip{font-size:9px;font-family:var(--head);padding:2px 8px;border-radius:3px;letter-spacing:1px;}
+.wqtopic{font-size:14px;font-weight:600;color:var(--text);margin-bottom:3px;}
+.wqnotes{font-size:12px;color:var(--text2);line-height:1.4;}
+.wqactions{display:flex;gap:7px;margin-top:9px;padding-top:9px;border-top:1px solid var(--border);}
+/* MODAL */
+.moverlay{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px;}
+.mbox{background:var(--bg2);border:1px solid var(--yellow);border-radius:8px;width:100%;max-width:940px;max-height:93vh;display:flex;flex-direction:column;box-shadow:0 0 50px rgba(245,197,24,.15);}
+.mhead{display:flex;align-items:center;justify-content:space-between;padding:11px 15px;border-bottom:1px solid var(--border);background:var(--panel);}
+.mtitle{font-family:var(--head);font-size:12px;color:var(--yellow);letter-spacing:1px;}
+.mtools{display:flex;align-items:center;gap:8px;padding:9px 14px;background:var(--panel);border-bottom:1px solid var(--border);flex-wrap:wrap;}
+.tbtn2{padding:5px 12px;background:var(--bg3);border:1px solid var(--border);color:var(--text2);border-radius:4px;cursor:pointer;font-size:12px;transition:all .15s;font-family:var(--body);}
+.tbtn2.on{border-color:var(--yellow);color:var(--yellow);background:rgba(245,197,24,.08);}
+.tbtn2:hover{border-color:var(--text2);color:var(--text);}
+.cswatch{width:22px;height:22px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:all .15s;flex-shrink:0;}
+.cswatch.on{border-color:#fff;transform:scale(1.2);}
+.bsz{display:flex;align-items:center;gap:6px;font-size:10px;font-family:var(--head);color:var(--text2);}
+.bsz input{width:75px;}
+.mcarea{flex:1;overflow:auto;background:#0a0d14;display:flex;align-items:flex-start;justify-content:center;padding:10px;min-height:280px;}
+.ccon{position:relative;display:inline-block;line-height:0;}
+.ccon img{display:block;max-width:800px;max-height:60vh;}
+.ccon canvas{position:absolute;top:0;left:0;cursor:crosshair;touch-action:none;}
+.mfoot{display:flex;justify-content:flex-end;gap:8px;padding:9px 15px;border-top:1px solid var(--border);background:var(--panel);}
+/* TOAST */
+.toast{position:fixed;bottom:22px;right:22px;background:var(--panel);border:1px solid var(--yellow);border-radius:6px;padding:11px 18px;font-family:var(--head);font-size:11px;color:var(--yellow);letter-spacing:1px;z-index:9999;transform:translateY(15px);opacity:0;transition:all .3s;box-shadow:0 0 20px rgba(245,197,24,.2);}
+.toast.on{transform:translateY(0);opacity:1;}
+/* RESPONSIVE */
+@media(max-width:900px){.wqlayout{grid-template-columns:1fr;}.wqsbar{position:static;}}
+@media(max-width:640px){.frow,.frow3{grid-template-columns:1fr;}.main{padding:1rem;}.tbot{flex-direction:column;align-items:flex-start;}.timersec{margin-left:0;}}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+
+<header class="header">
+  <div class="hinner">
+    <div class="logo">
+      <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+        <polygon points="22,3 36,9 41,22 36,35 22,41 8,35 3,22 8,9" fill="none" stroke="#f5c518" stroke-width="1.5"/>
+        <polygon points="22,8 33,13 37,22 33,31 22,36 11,31 7,22 11,13" fill="#060911"/>
+        <path d="M15 18 L22 13 L29 18 L29 26 L22 31 L15 26 Z" fill="#f5c518" fill-opacity=".7"/>
+        <circle cx="22" cy="22" r="3.5" fill="#f5c518"/>
+        <line x1="15" y1="18" x2="10" y2="14" stroke="#f5c518" stroke-width="1.5"/>
+        <line x1="29" y1="18" x2="34" y2="14" stroke="#f5c518" stroke-width="1.5"/>
+        <line x1="15" y1="26" x2="10" y2="30" stroke="#f5c518" stroke-width="1.5" stroke-opacity=".5"/>
+        <line x1="29" y1="26" x2="34" y2="30" stroke="#f5c518" stroke-width="1.5" stroke-opacity=".5"/>
+      </svg>
+      <div>
+        <div class="logo-text">AUTOBOT STUDY</div>
+        <div class="logo-sub">7. Sınıf · Komuta Merkezi</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <button class="ntab active" onclick="switchTab('planner')">⚙ Haftalık Plan</button>
+      <button class="ntab" onclick="switchTab('wrong')">⚠ Yanlış Sorular</button>
+    </nav>
+  </div>
+</header>
+
+<main class="main">
+
+  <div id="tab-planner">
+    <div class="stripe"></div>
+    <div class="sumbar" id="sumbar"></div>
+    <div class="daynav" id="daynav"></div>
+    <div class="daypanel" id="daypanel"></div>
+  </div>
+
+  <div id="tab-wrong" style="display:none;">
+    <div class="stripe"></div>
+    <div class="wqlayout">
+      <aside class="wqsbar">
+        <div class="sbhead">⚙ FİLTRELE</div>
+        <div class="fgrp">
+          <div class="fgtitle">Genel</div>
+          <div class="fitem active" id="flt-all" onclick="setFilter('all','')">Tüm Sorular <span class="fbadge" id="badge-all">0</span></div>
+        </div>
+        <div class="fgrp">
+          <div class="fgtitle">Derse Göre</div>
+          <div id="flt-subj"></div>
+        </div>
+        <div class="fgrp">
+          <div class="fgtitle">Konuya Göre</div>
+          <div id="flt-topic" style="max-height:200px;overflow-y:auto;"></div>
+        </div>
+      </aside>
+      <div class="wqmain">
+        <div class="wqadd">
+          <div class="sectitle">Yanlış Soru Ekle</div>
+          <div class="frow">
+            <div class="fg"><label>Tarih</label><input type="date" id="wqDate"></div>
+            <div class="fg"><label>Ders</label>
+              <select id="wqSubject" onchange="updateWqTopics()">
+                <option value="">Ders Seç...</option>
+              </select>
+            </div>
+          </div>
+          <div class="frow">
+            <div class="fg"><label>Konu</label><select id="wqTopic"><option value="">Konu Seç...</option></select></div>
+            <div class="fg"><label>Not (isteğe bağlı)</label><input type="text" id="wqNotes" placeholder="Bu soruyla ilgili not..."></div>
+          </div>
+          <div class="fg" style="margin-bottom:12px;">
+            <label>Soru Görseli</label>
+            <div class="uploadarea" onclick="document.getElementById('wqFileIn').click()">
+              <div class="uicon" id="uicon">📷</div>
+              <p id="utxt">Fotoğraf çek veya galeride seç</p>
+              <input type="file" id="wqFileIn" accept="image/*" style="display:none;" onchange="onImgSelect(event)" capture="environment">
+            </div>
+            <div id="imgprev" style="display:none;margin-top:9px;position:relative;">
+              <img id="previmg" style="max-width:100%;max-height:180px;border-radius:6px;border:1px solid var(--border);display:block;">
+              <button class="btn bred bsm" style="position:absolute;top:5px;right:5px;" onclick="clearImg()">✕</button>
+            </div>
+          </div>
+          <button class="btn byellow" onclick="addWQ()">⚡ SORU EKLE</button>
+        </div>
+        <div>
+          <div class="sectitle" id="wqlisttitle">Tüm Yanlış Sorular</div>
+          <div class="wqgrid" id="wqgrid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<div class="moverlay" id="cmodal" style="display:none;" onclick="overlayClick(event)">
+  <div class="mbox">
+    <div class="mhead">
+      <span class="mtitle">✏ KALEM İLE ÇÖZEL — Üzerine çizebilirsin</span>
+      <button class="bicon bred" onclick="closeModal()">✕</button>
+    </div>
+    <div class="mtools">
+      <button class="tbtn2 on" id="tpen" onclick="setTool('pen')">✏ Kalem</button>
+      <button class="tbtn2" id="teras" onclick="setTool('eraser')">◻ Silgi</button>
+      <div style="width:1px;height:22px;background:var(--border);"></div>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <div class="cswatch on" style="background:#ff3333;" onclick="setCol('#ff3333')" data-c="#ff3333"></div>
+        <div class="cswatch" style="background:#f5c518;" onclick="setCol('#f5c518')" data-c="#f5c518"></div>
+        <div class="cswatch" style="background:#3d9eff;" onclick="setCol('#3d9eff')" data-c="#3d9eff"></div>
+        <div class="cswatch" style="background:#2aab5e;" onclick="setCol('#2aab5e')" data-c="#2aab5e"></div>
+        <div class="cswatch" style="background:#ff88ff;" onclick="setCol('#ff88ff')" data-c="#ff88ff"></div>
+        <div class="cswatch" style="background:#ffffff;border:1px solid #444;" onclick="setCol('#ffffff')" data-c="#ffffff"></div>
+        <div class="cswatch" style="background:#111;border:1px solid #555;" onclick="setCol('#111111')" data-c="#111111"></div>
+      </div>
+      <div class="bsz">
+        <span>Fırça:</span>
+        <input type="range" min="1" max="30" value="4" id="bsize" oninput="setBrush(this.value)" style="width:75px;">
+        <span id="bsizelbl">4px</span>
+      </div>
+      <button class="tbtn2" onclick="clearCvs()" style="margin-left:auto;color:var(--red);border-color:var(--red);">🗑 Temizle</button>
+    </div>
+    <div class="mcarea">
+      <div class="ccon" id="ccon">
+        <img id="mimg" alt="Soru görseli">
+        <canvas id="cvs"></canvas>
+      </div>
+    </div>
+    <div class="mfoot">
+      <button class="btn bred" onclick="closeModal()">Kapat</button>
+      <button class="btn byellow" onclick="saveCvs()">💾 Çözümü Kaydet</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const SUBS={
+  'Matematik':{c:'smat',t:['Tam Sayılar','Kesirlerde İşlemler','Ondalık Sayılar','Oran ve Orantı','Yüzdeler','Cebirsel İfadeler','Denklemler','Üçgenler','Çokgenler','Çember ve Daire','Alan Hesabı','Veri İşleme','Olasılık']},
+  'Fen Bilimleri':{c:'sfen',t:['Hücre','Vücut Sistemleri','Kuvvet ve Enerji','Madde ve Isı','Işık','Elektrik','Güneş Sistemi','Canlılarda Üreme','Ekosistem','Adaptasyon']},
+  'Türkçe':{c:'stur',t:['İsim','Zamir','Sıfat','Zarf','Fiil','Edat-Bağlaç-Ünlem','Cümle Bilgisi','Yazım Kuralları','Noktalama','Paragraf','Anlatım Bozuklukları','Metin Türleri','Ses Bilgisi']},
+  'Sosyal Bilgiler':{c:'ssos',t:['Nüfus ve Yerleşim','Türkiye Bölgeleri','Ekonomi','Demokrasi','İletişim','Osmanlı Tarihi','Kurtuluş Savaşı','Atatürk ve Cumhuriyet']},
+  'İngilizce':{c:'sing',t:['Present Simple','Present Continuous','Past Simple','Past Continuous','Future','Modal Verbs','Vocabulary','Reading','Listening','Grammar']},
+  'Din Kültürü':{c:'sdin',t:['Kaza ve Kader','Hz. Muhammed (SAV)','İbadetler','Ahlak','İslam Tarihi','Peygamberler']}
+};
+const DAYS=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'];
+
+let S={tasks:{},wq:[],tab:'planner',day:'Pazartesi',flt:{type:'all',val:''},showForm:true};
+let curWqId=null,tool='pen',col='#ff3333',brush=4,drawing=false,lx=0,ly=0,selImg=null;
+
+function save(){try{localStorage.setItem('abs2',JSON.stringify({tasks:S.tasks,wq:S.wq}));}catch(e){}}
+function load(){try{const d=localStorage.getItem('abs2');if(d){const p=JSON.parse(d);S.tasks=p.tasks||{};S.wq=p.wq||[];Object.values(S.tasks).flat().forEach(t=>t.running=false);}}catch(e){}}
+
+// TIMER ENGINE
+setInterval(()=>{
+  let u=false;
+  Object.values(S.tasks).flat().forEach(t=>{if(t.running){t.timer=(t.timer||0)+1;u=true;}});
+  if(u){save();Object.values(S.tasks).flat().forEach(t=>{const el=document.getElementById('td-'+t.id);if(el)el.textContent=fmt(t.timer||0);});}
+},1000);
+
+function fmt(s){const h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sec=s%60;return h>0?`${h}:${p(m)}:${p(sec)}`:`${p(m)}:${p(sec)}`;}
+function p(n){return n.toString().padStart(2,'0');}
+
+function switchTab(tab){
+  S.tab=tab;
+  document.getElementById('tab-planner').style.display=tab==='planner'?'':'none';
+  document.getElementById('tab-wrong').style.display=tab==='wrong'?'':'none';
+  document.querySelectorAll('.ntab').forEach((e,i)=>e.classList.toggle('active',(i===0&&tab==='planner')||(i===1&&tab==='wrong')));
+  if(tab==='wrong')renderWQ();
+}
+
+function initPlan(){
+  const nav=document.getElementById('daynav');
+  nav.innerHTML=DAYS.map(d=>`<button class="daybtn ${d===S.day?'active':''}" onclick="switchDay('${d}')">${d}</button>`).join('');
+  renderDay();
+  renderSum();
+}
+
+function switchDay(d){
+  S.day=d;
+  document.querySelectorAll('.daybtn').forEach((e,i)=>e.classList.toggle('active',DAYS[i]===d));
+  renderDay();
+}
+
+function renderDay(){
+  const d=S.day,ts=S.tasks[d]||[];
+  const done=ts.filter(t=>t.completed).length;
+  const tD=ts.reduce((s,t)=>s+parseInt(t.dyD||0),0);
+  const tY=ts.reduce((s,t)=>s+parseInt(t.dyY||0),0);
+  const tot=tD+tY,pct=tot>0?Math.round(tD/tot*100):0;
+  document.getElementById('daypanel').innerHTML=`
+    <div class="dayhead">
+      <div class="daytitle">📅 ${d}</div>
+      <div class="daystats">
+        <div class="schip">Görev: <span>${done}/${ts.length}</span></div>
+        <div class="schip" style="color:var(--green)">D: <span style="color:var(--green)">${tD}</span></div>
+        <div class="schip" style="color:var(--red)">Y: <span style="color:var(--red)">${tY}</span></div>
+        ${tot>0?`<div class="schip">Başarı: <span style="color:${pct>=70?'var(--green)':pct>=50?'var(--yellow)':'var(--red)'};">${pct}%</span></div>`:''}
+      </div>
+    </div>
+    <button class="addbtn" onclick="toggleForm()">+ Yeni Görev Ekle</button>
+    <div id="formwrap" style="${S.showForm?'':'display:none;'}">${buildAddForm()}</div>
+    <div class="tasklist" id="tlist">${ts.length===0?'<div class="empty"><div class="eicon">⚡</div><p>Henüz görev eklenmedi</p></div>':ts.map(renderTask).join('')}</div>`;
+}
+
+function toggleForm(){S.showForm=!S.showForm;const w=document.getElementById('formwrap');if(w)w.style.display=S.showForm?'':'none';}
+
+function buildAddForm(){
+  const opts=Object.keys(SUBS).map(s=>`<option value="${s}">${s}</option>`).join('');
+  return `<div class="addform">
+    <div class="frow">
+      <div class="fg"><label>Ders</label><select id="ns" onchange="updTopics()">${'<option value="">Ders Seç...</option>'+opts}</select></div>
+      <div class="fg"><label>Konu</label><select id="nt"><option value="">Önce ders seç...</option></select></div>
+    </div>
+    <div class="frow3">
+      <div class="fg"><label>Doğru (D)</label><input type="number" id="nd" min="0" placeholder="0"></div>
+      <div class="fg"><label>Yanlış (Y)</label><input type="number" id="ny" min="0" placeholder="0"></div>
+      <div class="fg"><label>Not</label><input type="text" id="nn" placeholder="İsteğe bağlı..."></div>
+    </div>
+    <button class="btn byellow" onclick="addTask()">⚡ Görev Ekle</button>
+  </div>`;
+}
+
+function updTopics(){
+  const s=document.getElementById('ns').value;
+  const el=document.getElementById('nt');
+  el.innerHTML=s&&SUBS[s]?SUBS[s].t.map(x=>`<option value="${x}">${x}</option>`).join(''):'<option>Önce ders seç...</option>';
+}
+
+function addTask(){
+  const sub=document.getElementById('ns').value;
+  if(!sub){toast('Ders seçmelisin!');return;}
+  const topic=document.getElementById('nt').value||sub;
+  const dyD=document.getElementById('nd').value||'0';
+  const dyY=document.getElementById('ny').value||'0';
+  const note=document.getElementById('nn').value;
+  if(!S.tasks[S.day])S.tasks[S.day]=[];
+  S.tasks[S.day].push({id:Date.now().toString(),sub,topic,dyD,dyY,note,timer:0,running:false,completed:false});
+  
+  // Not kutusunu temizle
+  document.getElementById('nn').value = '';
+  
+  save();renderDay();renderSum();toast('Görev eklendi! ⚡');
+}
+
+function renderTask(t){
+  const sc=SUBS[t.sub]?SUBS[t.sub].c:'smat';
+  const d=parseInt(t.dyD||0),y=parseInt(t.dyY||0),tot=d+y;
+  const pct=tot>0?Math.round(d/tot*100):0;
+  const pc=pct>=70?'var(--green)':pct>=50?'var(--yellow)':'var(--red)';
+  return `<div class="tcard ${t.completed?'done':''}" id="tc-${t.id}">
+    <div class="ttop">
+      <div class="tcheck ${t.completed?'on':''}" onclick="toggleTask('${t.id}')">${t.completed?'✓':''}</div>
+      <span class="tsub ${sc}">${t.sub}</span>
+      <span class="ttopic">${t.topic}</span>
+      <button class="bicon" onclick="delTask('${t.id}')" title="Sil">🗑</button>
+    </div>
+    
+    ${t.note ? `<div style="font-size:12px; color:var(--text2); margin-bottom:8px; padding-left:30px; font-style:italic; border-left:1px solid var(--border); margin-left:10px;">📝 ${t.note}</div>` : ''}
+    
+    <div class="tbot">
+      <div class="dysec">
+        <span class="dylbl">D/Y:</span>
+        <div class="dyinp"><span class="dyd">D</span><input class="dynum" type="number" min="0" value="${d}" onchange="updDY('${t.id}','dyD',this.value)"></div>
+        <div class="dyinp"><span class="dyy">Y</span><input class="dynum" type="number" min="0" value="${y}" onchange="updDY('${t.id}','dyY',this.value)"></div>
+        ${tot>0?`<div class="dypct" style="color:${pc};">${pct}%</div>`:''}
+      </div>
+      <div class="timersec">
+        <button class="tbtn rst" onclick="rstTimer('${t.id}')" title="Sıfırla">↺</button>
+        <button class="tbtn ${t.running?'pause':'play'}" id="tb-${t.id}" onclick="togTimer('${t.id}')">${t.running?'⏸':'▶'}</button>
+        <div class="timdisp ${t.running?'run':''}" id="td-${t.id}">${fmt(t.timer||0)}</div>
+      </div>
+    </div>
+    ${tot>0?`<div class="tprog"><div class="tpfill" style="width:${pct}%;background:${pc};"></div></div>`:''}
+  </div>`;
+}
+
+function toggleTask(id){
+  const t=findT(id);if(!t)return;
+  t.completed=!t.completed;if(t.completed)t.running=false;
+  save();renderDay();renderSum();
+  if(t.completed)toast('Tamamlandı! ✓');
+}
+
+function delTask(id){
+  S.tasks[S.day]=(S.tasks[S.day]||[]).filter(t=>t.id!==id);
+  save();renderDay();renderSum();
+}
+
+function updDY(id,f,v){
+  const t=findT(id);if(!t)return;
+  t[f]=v;save();
+  const card=document.getElementById('tc-'+id);
+  if(card){const tmp=document.createElement('div');tmp.innerHTML=renderTask(t);card.replaceWith(tmp.firstChild);}
+  renderSum();
+}
+
+function togTimer(id){
+  const t=findT(id);if(!t||t.completed)return;
+  t.running=!t.running;save();
+  const btn=document.getElementById('tb-'+id);
+  const disp=document.getElementById('td-'+id);
+  if(btn){btn.textContent=t.running?'⏸':'▶';btn.className='tbtn '+(t.running?'pause':'play');}
+  if(disp){t.running?disp.classList.add('run'):disp.classList.remove('run');}
+}
+
+function rstTimer(id){
+  const t=findT(id);if(!t)return;
+  t.running=false;t.timer=0;save();
+  const btn=document.getElementById('tb-'+id);
+  const disp=document.getElementById('td-'+id);
+  if(btn){btn.textContent='▶';btn.className='tbtn play';}
+  if(disp){disp.textContent='00:00';disp.classList.remove('run');}
+}
+
+function findT(id){return Object.values(S.tasks).flat().find(t=>t.id===id);}
+
+function renderSum(){
+  const all=Object.values(S.tasks).flat();
+  const total=all.length,done=all.filter(t=>t.completed).length;
+  const tD=all.reduce((s,t)=>s+parseInt(t.dyD||0),0);
+  const tY=all.reduce((s,t)=>s+parseInt(t.dyY||0),0);
+  const tTime=all.reduce((s,t)=>s+(t.timer||0),0);
+  const tot=tD+tY,pct=tot>0?Math.round(tD/tot*100):0;
+  document.getElementById('sumbar').innerHTML=`
+    <div class="sitem"><div class="slabel">Toplam Görev</div><div class="sval">${total}</div></div>
+    <div class="sitem"><div class="slabel">Tamamlanan</div><div class="sval" style="color:var(--green);">${done}</div></div>
+    <div class="sitem"><div class="slabel">Toplam Doğru</div><div class="sval" style="color:var(--green);">${tD}</div></div>
+    <div class="sitem"><div class="slabel">Toplam Yanlış</div><div class="sval" style="color:var(--red);">${tY}</div></div>
+    <div class="sitem"><div class="slabel">Çalışma Süresi</div><div class="sval">${fmt(tTime)}</div></div>
+    ${tot>0?`<div class="sitem"><div class="slabel">Genel Başarı</div><div class="sval" style="color:${pct>=70?'var(--green)':pct>=50?'var(--yellow)':'var(--red)'};">${pct}%</div></div>`:''}`;
+}
+
+// WQ
+function initWQ(){
+  const opts=Object.keys(SUBS).map(s=>`<option value="${s}">${s}</option>`).join('');
+  document.getElementById('wqSubject').innerHTML='<option value="">Ders Seç...</option>'+opts;
+  document.getElementById('wqDate').valueAsDate=new Date();
+}
+
+function updateWqTopics(){
+  const s=document.getElementById('wqSubject').value;
+  const el=document.getElementById('wqTopic');
+  el.innerHTML=s&&SUBS[s]?SUBS[s].t.map(x=>`<option value="${x}">${x}</option>`).join(''):'<option>Konu Seç...</option>';
+}
+
+function onImgSelect(e){
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=ev=>{selImg=ev.target.result;document.getElementById('previmg').src=selImg;document.getElementById('imgprev').style.display='';document.getElementById('uicon').textContent='✓';document.getElementById('utxt').textContent=f.name;};
+  r.readAsDataURL(f);
+}
+
+function clearImg(){
+  selImg=null;document.getElementById('wqFileIn').value='';
+  document.getElementById('imgprev').style.display='none';
+  document.getElementById('uicon').textContent='📷';
+  document.getElementById('utxt').textContent='Fotoğraf çek veya galeride seç';
+}
+
+function addWQ(){
+  const date=document.getElementById('wqDate').value;
+  const sub=document.getElementById('wqSubject').value;
+  const topic=document.getElementById('wqTopic').value;
+  const notes=document.getElementById('wqNotes').value;
+  if(!date){toast('Tarih seçmelisin!');return;}
+  if(!sub){toast('Ders seçmelisin!');return;}
+  S.wq.push({id:Date.now().toString(),date,sub,topic:topic||sub,notes,img:selImg,cvs:null});
+  document.getElementById('wqNotes').value='';
+  document.getElementById('wqSubject').value='';
+  document.getElementById('wqTopic').innerHTML='<option>Konu Seç...</option>';
+  document.getElementById('wqDate').valueAsDate=new Date();
+  clearImg();
+  save();renderWQ();toast('Soru eklendi! ⚠');
+}
+
+function renderWQ(){
+  const all=S.wq;
+  document.getElementById('badge-all').textContent=all.length;
+  // sidebar
+  const sc={},tc={};
+  all.forEach(q=>{sc[q.sub]=(sc[q.sub]||0)+1;tc[q.topic]=(tc[q.topic]||0)+1;});
+  document.getElementById('flt-subj').innerHTML=Object.entries(sc).map(([s,c])=>`<div class="fitem ${S.flt.type==='sub'&&S.flt.val===s?'active':''}" onclick="setFilter('sub','${encodeURIComponent(s)}')">${s}<span class="fbadge">${c}</span></div>`).join('');
+  document.getElementById('flt-topic').innerHTML=Object.entries(tc).map(([t,c])=>`<div class="fitem ${S.flt.type==='topic'&&S.flt.val===t?'active':''}" onclick="setFilter('topic','${encodeURIComponent(t)}')">${t}<span class="fbadge">${c}</span></div>`).join('');
+  document.getElementById('flt-all').className='fitem'+(S.flt.type==='all'?' active':'');
+  // filter
+  let fl=all;
+  if(S.flt.type==='sub')fl=all.filter(q=>q.sub===S.flt.val);
+  else if(S.flt.type==='topic')fl=all.filter(q=>q.topic===S.flt.val);
+  document.getElementById('wqlisttitle').textContent=(S.flt.type==='all'?'Tüm Yanlış Sorular':S.flt.val)+` (${fl.length} soru)`;
+  const grid=document.getElementById('wqgrid');
+  if(fl.length===0){grid.innerHTML='<div class="empty" style="grid-column:1/-1;"><div class="eicon">📚</div><p>Henüz soru yok</p></div>';return;}
+  grid.innerHTML=fl.map(q=>{
+    const sc2=SUBS[q.sub]?SUBS[q.sub].c:'smat';
+    const ds=q.date?new Date(q.date+'T00:00:00').toLocaleDateString('tr-TR'):'';
+    return `<div class="wqcard">
+      <div class="wqimg" onclick="${q.img?`openModal('${q.id}')`:''}" title="${q.img?'Çözmek için tıkla':''}">
+        ${q.img?`<img src="${q.cvs||q.img}" alt="soru">`:
+        `<div style="text-align:center;color:var(--text3);padding:20px;"><div style="font-size:32px;margin-bottom:6px;">📝</div><div style="font-size:10px;font-family:var(--head);letter-spacing:1px;">GÖRSEL YOK</div></div>`}
+      </div>
+      <div class="wqbody">
+        <div class="wqmeta">
+          <span class="mchip ${sc2}">${q.sub}</span>
+          <span class="mchip" style="background:rgba(90,106,136,.2);color:var(--text2);border:1px solid var(--border);">${ds}</span>
+          ${q.cvs?'<span class="mchip" style="background:rgba(42,171,94,.15);color:var(--green);border:1px solid rgba(42,171,94,.3);">✓ Çözüldü</span>':''}
+        </div>
+        <div class="wqtopic">${q.topic}</div>
+        ${q.notes?`<div class="wqnotes">${q.notes}</div>`:''}
+        <div class="wqactions">
+          ${q.img?`<button class="btn bblue bsm" onclick="openModal('${q.id}')">✏ Çöz</button>`:''}
+          <button class="btn bsm" style="border:1px solid var(--border);background:transparent;color:var(--text2);" onclick="delWQ('${q.id}')">🗑 Sil</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function setFilter(type,val){S.flt={type,val:decodeURIComponent(val)};renderWQ();}
+
+function delWQ(id){S.wq=S.wq.filter(q=>q.id!==id);save();renderWQ();}
+
+// CANVAS
+function openModal(id){
+  const q=S.wq.find(x=>x.id===id);if(!q||!q.img)return;
+  curWqId=id;
+  document.getElementById('cmodal').style.display='flex';
+  const img=document.getElementById('mimg');
+  img.src=q.img;
+  img.onload=()=>{
+    const cvs=document.getElementById('cvs');
+    cvs.width=img.naturalWidth;cvs.height=img.naturalHeight;
+    cvs.style.width=img.offsetWidth+'px';cvs.style.height=img.offsetHeight+'px';
+    if(q.cvs){
+      const si=new Image();
+      si.onload=()=>{
+        const ctx=cvs.getContext('2d');
+        ctx.clearRect(0,0,cvs.width,cvs.height);
+      };
+      si.src=q.cvs;
+    } else {
+      const ctx=cvs.getContext('2d');ctx.clearRect(0,0,cvs.width,cvs.height);
+    }
+    setupCvs(cvs,img);
+  };
+}
+
+function setupCvs(cvs,img){
+  const nc=cvs.cloneNode(true);cvs.parentNode.replaceChild(nc,cvs);
+  function sc(){return nc.width/img.offsetWidth;}
+  function gp(e){
+    const r=nc.getBoundingClientRect();
+    const cx=e.touches?e.touches[0].clientX:e.clientX;
+    const cy=e.touches?e.touches[0].clientY:e.clientY;
+    return{x:(cx-r.left)*sc(),y:(cy-r.top)*sc()};
+  }
+  function sd(e){drawing=true;const p=gp(e);lx=p.x;ly=p.y;e.preventDefault();}
+  function dr(e){
+    if(!drawing)return;e.preventDefault();
+    const p=gp(e),ctx=nc.getContext('2d');
+    ctx.beginPath();ctx.moveTo(lx,ly);ctx.lineTo(p.x,p.y);
+    ctx.strokeStyle=tool==='eraser'?'rgba(0,0,0,1)':col;
+    ctx.globalCompositeOperation=tool==='eraser'?'destination-out':'source-over';
+    ctx.lineWidth=brush*sc();ctx.lineCap='round';ctx.lineJoin='round';
+    ctx.stroke();lx=p.x;ly=p.y;
+  }
+  function ed(){drawing=false;}
+  nc.addEventListener('mousedown',sd);nc.addEventListener('mousemove',dr);
+  nc.addEventListener('mouseup',ed);nc.addEventListener('mouseleave',ed);
+  nc.addEventListener('touchstart',sd,{passive:false});nc.addEventListener('touchmove',dr,{passive:false});
+  nc.addEventListener('touchend',ed);
+}
+
+function overlayClick(e){if(e.target===document.getElementById('cmodal'))closeModal();}
+function closeModal(){document.getElementById('cmodal').style.display='none';curWqId=null;}
+
+function saveCvs(){
+  if(!curWqId)return;
+  const q=S.wq.find(x=>x.id===curWqId);if(!q)return;
+  const cvs=document.getElementById('cvs');
+  const img=document.getElementById('mimg');
+  const mc=document.createElement('canvas');
+  mc.width=cvs.width;mc.height=cvs.height;
+  const ctx=mc.getContext('2d');
+  ctx.drawImage(img,0,0,cvs.width,cvs.height);
+  ctx.drawImage(cvs,0,0);
+  q.cvs=mc.toDataURL('image/jpeg',.88);
+  save();closeModal();renderWQ();toast('Çözüm kaydedildi! 💾');
+}
+
+function clearCvs(){const c=document.getElementById('cvs');c.getContext('2d').clearRect(0,0,c.width,c.height);}
+function setTool(t){tool=t;document.getElementById('tpen').className='tbtn2'+(t==='pen'?' on':'');document.getElementById('teras').className='tbtn2'+(t==='eraser'?' on':'');}
+function setCol(c){col=c;document.querySelectorAll('.cswatch').forEach(e=>e.classList.toggle('on',e.dataset.c===c));}
+function setBrush(v){brush=parseInt(v);document.getElementById('bsizelbl').textContent=v+'px';}
+
+// TOAST
+let toastTmr;
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');clearTimeout(toastTmr);toastTmr=setTimeout(()=>t.classList.remove('on'),2600);}
+
+// INIT
+load();initPlan();initWQ();renderWQ();
+</script>
+</body>
+</html>
